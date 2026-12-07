@@ -3,7 +3,7 @@
 An offline, indexed search engine for images and videos: OCR text, scene
 labels, transcribed speech, file names, EXIF, search by meaning (SigLIP 2),
 perceptual similarity and experimental face clustering, in one
-incrementally-maintained SQLite index. The engine behind the `pix` CLI.
+incrementally-maintained SQLite index. The engine behind the `photos` CLI (formerly `pix`).
 
 ```swift
 import PhotoIndex
@@ -70,7 +70,7 @@ On an M-series machine, 800×500 images:
 (`google/siglip2-base-patch16-224` @ `75de2d5`), published at
 [arraypress/pix-siglip2-base-224](https://huggingface.co/arraypress/pix-siglip2-base-224)
 (725 MB, pinned by commit in `SemanticEmbedder.revision`). The library loads
-it from a folder; downloading it is the host's job (`pix` fetches it on first
+it from a folder; downloading it is the host's job (`photos` fetches it on first
 use, checksummed). The tokenizer (Gemma BPE), the pixel preparation and the
 normalisation are Swift, held to `transformers` by fixtures:
 
@@ -146,8 +146,8 @@ schema versioned with a migration path from day one.
 - Swift 6.2
 
 The parity tests need the model and skip without it: they look at
-`$PIX_MODEL`, then `Tools/exports/` (a fresh `uv run Tools/export_siglip2.py`),
-then `~/Library/Application Support/pix`.
+`$PHOTOS_MODEL` (or `$PIX_MODEL`), then `Tools/exports/` (a fresh `uv run Tools/export_siglip2.py`),
+then `~/Library/Application Support/photos` (the `photos` CLI; `pix` before its rename).
 
 
 ## The audit
