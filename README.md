@@ -3,7 +3,7 @@
 An offline, indexed search engine for images and videos: OCR text, scene
 labels, transcribed speech, file names, EXIF, search by meaning (SigLIP 2),
 perceptual similarity and experimental face clustering, in one
-incrementally-maintained SQLite index. The engine behind the `photos` CLI (formerly `pix`).
+incrementally-maintained SQLite index. The engine behind the `photos` CLI.
 
 ```swift
 import PhotoIndex
@@ -146,8 +146,8 @@ schema versioned with a migration path from day one.
 - Swift 6.2
 
 The parity tests need the model and skip without it: they look at
-`$PHOTOS_MODEL` (or `$PIX_MODEL`), then `Tools/exports/` (a fresh `uv run Tools/export_siglip2.py`),
-then `~/Library/Application Support/photos` (the `photos` CLI; `pix` before its rename).
+`$PHOTOS_MODEL`, then `Tools/exports/` (a fresh `uv run Tools/export_siglip2.py`),
+then `~/Library/Application Support/photos` (the `photos` CLI).
 
 
 ## The audit

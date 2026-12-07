@@ -9,9 +9,8 @@
 //  The parity checks need the Core AI export (725 MB) and skip cleanly
 //  without it: they hold the Swift tokenizer, the pixel preparation and the
 //  asset to the numbers transformers produced (Tools/export_siglip2.py).
-//  They look for it at $PHOTOS_MODEL (or $PIX_MODEL), then Tools/exports
-//  (a fresh export), then the installed copy in ~/Library/Application
-//  Support/photos (Application Support/pix before the CLI's rename).
+//  They look for it at $PHOTOS_MODEL, then Tools/exports (a fresh export),
+//  then the installed copy in ~/Library/Application Support/photos.
 //
 
 import CoreGraphics
@@ -33,14 +32,13 @@ private func floats(_ name: String) throws -> [Float] {
 private let modelFolder: URL? = {
     var candidates: [URL] = []
     let environment = ProcessInfo.processInfo.environment
-    if let explicit = environment["PHOTOS_MODEL"] ?? environment["PIX_MODEL"], !explicit.isEmpty {
+    if let explicit = environment["PHOTOS_MODEL"], !explicit.isEmpty {
         candidates.append(URL(fileURLWithPath: explicit))
     }
     candidates.append(URL(fileURLWithPath: #filePath)
         .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
         .appendingPathComponent("Tools/exports"))
     candidates.append(URL(fileURLWithPath: NSHomeDirectory()).appendingPathComponent("Library/Application Support/photos"))
-    candidates.append(URL(fileURLWithPath: NSHomeDirectory()).appendingPathComponent("Library/Application Support/pix"))
     return candidates.first(where: SemanticEmbedder.isComplete)
 }()
 
